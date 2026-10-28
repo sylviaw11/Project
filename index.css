@@ -3,10 +3,13 @@ body,
 *{
     margin: 0;
     padding: 0;
+    background-image: url("img/dolphins.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+.intro{
+    font.family 
 }
 
-body{
-    background-image:
-    url(img/unicorn-glitter.jpg);
-}
 
