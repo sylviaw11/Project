@@ -3,13 +3,29 @@ body,
 *{
     margin: 0;
     padding: 0;
-    background-image: url("img/dolphins.jpg");
+    background-color: rgb(255, 199, 212);
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    color: #ffffff;
+    font-size: 2rem;
+    text-align: center
+}
+.hero {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  height: 100vh;
+  color: white;
+  background-image:
+    linear-gradient(rgba(255, 199, 212, 0.8), rgba(255, 199, 212, 0.8));
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
 }
 .intro{
-    font.family 
+    
 }
-
 
