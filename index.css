@@ -3,7 +3,12 @@ body,
 *{
     margin: 0;
     padding: 0;
-    background-color: rgb(255, 199, 212);
+   box-sizing: border-box;
+   font-size: 40px;
+}
+body{
+   background-image: 
+     linear-gradient(rgba(255, 199, 212, 0.8), rgba(255, 199, 212, 0.8)), url(https://imaginuity.myshopify.com/cdn/shop/products/Rav12907_1_bdcd44b0-23f3-4e2e-97d4-ccb0dfd13f21_800x.jpg?v=1642945958);
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
@@ -19,13 +24,29 @@ body,
   text-align: center;
   height: 100vh;
   color: white;
-  background-image:
-    linear-gradient(rgba(255, 199, 212, 0.8), rgba(255, 199, 212, 0.8));
+  background-image: 
+    linear-gradient(rgba(255, 199, 212, 0.8), rgba(255, 199, 212, 0.8)), url(https://m.media-amazon.com/images/I/81LgKN-EnIL._AC_UF894,1000_QL80_.jpg);
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
 }
-.intro{
-    
+
+.hero-content{
+  width: 85rem;
+  padding: 2rem;
+}
+
+.btn{
+  display: inline-block;
+  padding: 1.4rem 3.2rem;
+  font-size: 2rem;
+  background-color: #ff4f6a;
+  text-decoration: none;
+  border-radius: 10rem;
+  color: white;
+  cursor: pointer;
+}
+.btn:hover{
+background-color: #dd465d;
 }
 
