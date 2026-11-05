@@ -14,10 +14,15 @@ function rgb(){
 }
 function inject(item){
     const container= document.querySelector(".container")
-    container.insertAdjacentHTML()
+    container.insertAdjacentHTML("beforeend")
+    `<div`
 }
 const btn = document.getElementById("btn")
 btn.addEventListener("click", function(){
     x++
     header.textContent = `Clicked ${x}`
 })
+
+//make 1 html card, comment it out
+//select the container
+//forEach on item to inject to screen

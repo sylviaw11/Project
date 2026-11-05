@@ -69,7 +69,7 @@ const pets = [
         Price: 45
     },
     {
-        Breed: "Fancy Mouse",
+        Breed: "Silky Mouse",
         Breedgroup: "Mice",
         Category: "Rodents",
         Price: 15

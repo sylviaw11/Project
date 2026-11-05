@@ -1,0 +1,23 @@
+html, 
+body,
+*{
+    margin: 0;
+    padding: 0;
+   box-sizing: border-box;
+   font-size: 40px;
+}
+body{
+    background-color: #f9fcf1
+}
+.hero{
+    display: flex;
+    justify-content: start;
+    align-items: flex-start
+    back
+
+}
+.hero h1{
+    font-size: 5rem;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    color: #d5e9e4
+}
