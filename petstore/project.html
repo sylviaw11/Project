@@ -1,18 +1,32 @@
 <html lang="en">
 <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap" rel="stylesheet">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="petstore.css" />
 </head>
 <body>
-    <section class="hero">
-        <div class="hero-content">
+    <section class="intro">
+        <div class="intro-content">
             <h1>Pet Store</h1>
-            <p>Cutest pets ever! From cats to dogs to others, click now!</p>
         </div>
-        <br>
+        <p>Cutest pets ever! From cats to dogs to others, click now!</p>
         <button class="btn">Shop Pets</button>
         </section>
+    <section class = "shop">
+        <div class="card">
+            <h2 class="card-title">${item-name}</h2>
+            <img 
+            class="card-img"
+            src="petstore/chiweenie.jpg"
+            alt="Chiweenie Photo"
+            />
+            <p class="card-price">$89.99</p>
+      <button class="card-btn">Adopt Me!</button>
+        </div>
+    </section>
 </body>
 </html>
