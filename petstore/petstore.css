@@ -17,7 +17,7 @@ body{
 
 }
 .intro h1{
-    font-size: 5rem;
+    font-size: 3rem;
     text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
     color: #d5e9e4
 }
@@ -26,8 +26,8 @@ body{
     border-radius: 25px;
     border: 2px solid #d5e9e4;
     padding: 20px;
-    width: 18rem;
-    height: 30rem;
+    width: 13rem;
+    height: 25rem;
     align-items: center;
     display: flex;
     flex-direction: column;
@@ -53,4 +53,9 @@ body{
   font-weight: 600px;
   cursor: pointer;
   transition: all 0.3s;
+}
+
+.card-btn:hover {
+  background-color: #f7fffd;
+  border-color: #9cc7bf;
 }

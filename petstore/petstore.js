@@ -103,14 +103,33 @@ const pets = [
 
 
 
-function findPet (breeds, targetBreeds){
-   return breeds.filter((breeds) => breeds.Category === targetBreeds);
+// function findPet (breeds, targetBreeds){
+//    return breeds.filter((breeds) => breeds.Category === targetBreeds);
+// }
+
+// console.log (findPet (pets, "Kitties"))
+
+// const cart = []
+
+// function calculateCost (cart) {
+//     cart.push (object) 
+// }
+
+function inject(pets){
+    const card= document.querySelector(".card")
+    card.insertAdjacentHTML("afterend",
+   `<div class="card">
+            <h2 class="card-title">${pets-Breed}</h2>
+            <img 
+            class="card-img"
+            src="petstore/${pets-Breed}.jpg"s
+            alt="Chiweenie Photo"
+            />
+            <p class="card-price">$89.99</p>
+      <button class="card-btn">Adopt Me!</button>`
+    )
 }
 
-console.log (findPet (pets, "Kitties"))
-
-const cart = []
-
-function calculateCost (cart) {
-    cart.push (object) 
-}
+forEach(pets => {
+    inject(pets[0])
+});
