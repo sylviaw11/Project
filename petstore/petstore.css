@@ -10,6 +10,14 @@ body,
 body{
     background-color: #f9fcf1
 }
+
+.container{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-around;
+}
+
 .intro{
     display: flex;
     justify-content: start;

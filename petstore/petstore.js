@@ -116,20 +116,23 @@ const pets = [
 // }
 
 function inject(pets){
-    const card= document.querySelector(".card")
-    card.insertAdjacentHTML("afterend",
+    const container = document.querySelector(".card-container")
+
+    container.insertAdjacentHTML(
+        "beforeend",
    `<div class="card">
-            <h2 class="card-title">${pets-Breed}</h2>
+            <h2 class="card-title">${pets.Breed}</h2>
             <img 
             class="card-img"
-            src="petstore/${pets-Breed}.jpg"s
-            alt="Chiweenie Photo"
+            src="petstore/${pets.Breed}.jpg"s
+            alt="${pets.breed} Photo"
             />
-            <p class="card-price">$89.99</p>
+            <p class="card-price">$${pets.Price}</p>
       <button class="card-btn">Adopt Me!</button>`
     )
-}
+};
 
-forEach(pets => {
-    inject(pets[0])
-});
+
+pets.forEach(pet => {
+  inject(pet)
+})
