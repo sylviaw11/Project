@@ -117,8 +117,8 @@ const pets = [
 
 function inject(pets){
     const container = document.querySelector(".card-container")
-
-    container.insertAdjacentHTML(
+    if (container){
+        container.insertAdjacentHTML(
         "beforeend",
    `<div class="card">
             <h2 class="card-title">${pets.Breed}</h2>
@@ -130,6 +130,7 @@ function inject(pets){
             <p class="card-price">$${pets.Price}</p>
       <button class="card-btn">Adopt Me!</button>`
     )
+}
 };
 
 
