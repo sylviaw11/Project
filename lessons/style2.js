@@ -12,11 +12,11 @@ function inject(item) {
 
 //reminder to add class to button
 
-const buttons= document.querySelectorAll("button")
+const buttons = document.querySelectorAll("button")
 console.log(buttons) =>
-buttons.forEach((button)=> button.addEventListener("click",function(event) {
-    console.log(event.target.closest(".card").getAttribute("data-item"))
-    //go ginf item in array
-    //items[data-item]
+buttons.forEach((button) => button.addEventListener("click", function (event) {
+  console.log(event.target.closest(".card").getAttribute("data-item"))
+  //go ginf item in array
+  //items[data-item]
 })
 )

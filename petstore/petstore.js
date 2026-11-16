@@ -4,100 +4,116 @@ const pets = [
         category: "Puppies",
         Breedgroup: "Terrier",
         price: 693,
+        img: "petstore/1.jpg"
     },
     {
         Breed: "Chiweenie",
         Category: "Puppies",
         Breedgroup: "Mixes",
-        Price: 477
+        Price: 477,
+        img: "petstore/2.jpg",
     },
     {
         Breed: "Dachshund",
         Category: "Puppies",
         Breedgroup: "Hounds",
-        Price: 1204
+        Price: 1204,
+        img: "petstore/3.jpg"
     },
     {
         Breed: "Basset Hounds",
         Breedgroup: "Sporting",
         Category: "Puppies",
-        Price: 1387
+        Price: 1387,
+        img: "petstore/4.jpg"
     },
 
     {
         Breed: "British Longhaired",
-        Breedgroup:"Longhaired",
+        Breedgroup: "Longhaired",
         Category: "Kitties",
-        Price: 2368
+        Price: 2368,
+        img: "petstore/5.jpg"
     },
     {
         Breed: "Minuet",
         Breedgroup: "Shorthaired",
         Category: "Kitties",
-        Price: 863
+        Price: 863,
+        img: "petstore/6.jpg"
 
     },
     {
         Breed: "Ragdoll",
         Breedgroup: "Semi-Longhaired",
         Category: "Kitties",
-        Price: 684
+        Price: 684,
+        img: "petstore/7.jpg"
     },
     {
         Breed: "Himalayan",
         Breedgroup: "Longhaired",
         Category: "Kitties",
         Price: 1230,
+        img: "petstore/8.jpg"
     },
 
     {
         Breed: "Russian Dwawf Hamster",
         Breedgroup: "Hamster",
         Category: "Rodents",
-        Price: 35
+        Price: 35,
+        img: "petstore/9.jpg"
     },
     {
         Breed: "Continental",
         Breedgroup: "Rabbit",
         Category: "Rodents",
-        Price: 100
+        Price: 100,
+        img: "petstore/10.jpg"
     },
     {
         Breed: "Abyssinian Guinea Pig",
         Breedgroup: "Guinea Pig",
         Category: "Rodents",
-        Price: 45
+        Price: 45,
+        img: "petstore/11.jpg"
     },
     {
         Breed: "Silky Mouse",
         Breedgroup: "Mice",
         Category: "Rodents",
-        Price: 15
+        Price: 15,
+        img: "petstore/12.jpg"
     },
 
     {
         Breed: "Parakeet",
         Breedgroup: "Budgie",
         Category: "Birds",
-        Price: 275
+        Price: 275,
+        img: "petstore/13.jpg"
     },
     {
         Breed: "Amazon Parrot",
         Breedgroup: "Parrot",
         Category: "Birds",
-        Price: 1600
+        Price: 1600,
+        img: "petstore/14.jpg"
     },
     {
         Breed: "Diamond Dove",
         Breedgroup: "Dove",
         Category: "Birds",
-        Price: 70
+        Price: 70,
+        img: "petstore/15.jpg"
     },
     {
         Breed: "Blue and Gold Macaw",
         Breedgroup: "Parrot",
         Category: "Birds",
-        Price: 4000
+        Price: 4000,
+        img: "petstore/16.jpg"
     }
 ]
 
@@ -115,25 +131,35 @@ const pets = [
 //     cart.push (object) 
 // }
 
-function inject(pets){
-    const container = document.querySelector(".card-container")
-    if (container){
-        container.insertAdjacentHTML(
+function inject(pet) {
+    const container = document.querySelector(".card")
+    container.insertAdjacentHTML(
         "beforeend",
-   `<div class="card">
-            <h2 class="card-title">${pets.Breed}</h2>
+        `<div class="card">
+            <h2 class="card-title">${pet.Breed}</h2>
             <img 
             class="card-img"
-            src="petstore/${pets.Breed}.jpg"s
-            alt="${pets.breed} Photo"
+            src=${pet.img}
+            alt="${pet.Breed} Photo"
             />
-            <p class="card-price">$${pets.Price}</p>
+            <p class="card-price">$${pet.Price}</p>
       <button class="card-btn">Adopt Me!</button>`
     )
 }
-};
+;
 
 
 pets.forEach(pet => {
-  inject(pet)
+    inject(pet)
 })
+
+
+//reminder to add class to button
+const buttons = document.querySelectorAll("button");
+buttons.forEach((button) =>
+    button.addEventListener("click", function (event) {
+        console.log(event.target.closest(".card").getAttribute("data-item"));
+        //go find item in array
+        //items[data-item]
+    }),
+);
