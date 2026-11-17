@@ -136,7 +136,7 @@ function inject(pet) {
     container.insertAdjacentHTML(
         "beforeend",
         `<div class="card">
-            <h2 class="card-title">${pet.Breed}</h2>
+            <h2 class="card-title">𝜗${pet.Breed}ৎ</h2>
             <img 
             class="card-img"
             src=${pet.img}
