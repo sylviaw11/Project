@@ -3,7 +3,7 @@ const pets = [
         Breed: "Pitbull Terrier",
         category: "Puppies",
         Breedgroup: "Terrier",
-        price: 693,
+        Price: 693,
         img: "petstore/1.jpg"
     },
     {
@@ -136,6 +136,7 @@ function inject(pet) {
     container.insertAdjacentHTML(
         "beforeend",
         `<div class="card">
+        <div class="card-content">
             <h2 class="card-title">𝜗${pet.Breed}ৎ</h2>
             <img 
             class="card-img"
@@ -143,7 +144,9 @@ function inject(pet) {
             alt="${pet.Breed} Photo"
             />
             <p class="card-price">$${pet.Price}</p>
-      <button class="card-btn">Adopt Me!</button>`
+      <button class="card-btn">Adopt Me!</button>
+      <div>
+      <div>`
     )
 }
 ;
@@ -155,11 +158,17 @@ pets.forEach(pet => {
 
 
 //reminder to add class to button
+
+function showCart() {
+    document.querySelector(".pop").style.display = "flex";
+}
 const buttons = document.querySelectorAll("button");
 buttons.forEach((button) =>
     button.addEventListener("click", function (event) {
         console.log(event.target.closest(".card").getAttribute("data-item"));
         //go find item in array
         //items[data-item]
+        showCart
     }),
 );
+
