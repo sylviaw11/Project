@@ -132,7 +132,7 @@ const pets = [
 // }
 
 function inject(pet) {
-    const container = document.querySelector(".card")
+    const container = document.querySelector(".container")
     container.insertAdjacentHTML(
         "beforeend",
         `<div class="card">
@@ -159,16 +159,18 @@ pets.forEach(pet => {
 
 //reminder to add class to button
 
-function showCart() {
-    document.querySelector(".pop").style.display = "flex";
-}
-const buttons = document.querySelectorAll("button");
+const buttons = document.querySelector(".card-btn");
 buttons.forEach((button) =>
     button.addEventListener("click", function (event) {
-        console.log(event.target.closest(".card").getAttribute("data-item"));
+        console.log(event.target.closest(".card").getAttribute("pet-Price"))
         //go find item in array
         //items[data-item]
         showCart
     }),
 );
+
+
+function showCart() {
+    document.querySelector(".pop").style.display = "flex";
+}
 

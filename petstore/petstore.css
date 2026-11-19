@@ -23,6 +23,10 @@ body {
     background-color: #f1f9fc
 }
 
+.popup.show {
+    display: block;
+}
+
 /* .intro {
     display: flex;
     justify-content: start;
@@ -66,22 +70,21 @@ body {
 }
 
 .container {
-    display: grid;
+    display: flex;
     flex-direction: row;
     flex-wrap: wrap;
     justify-content: space-around;
 }
 
 .card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
     border-radius: 25px;
     border: 2px solid #d5e9e4;
     width: 13rem;
     height: 25rem;
     align-items: center;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-around;
-    box-sizing: border-box;
     background-color: #b3cac4;
     /* background-image: url(petstore/polka-dots.png); */
     margin: 2.5rem 5rem;
