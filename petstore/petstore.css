@@ -58,6 +58,13 @@ body {
     font-size: 30px;
 }
 
+header img {
+    width: fit-content;
+    height: auto;
+    display: block;
+    position: top;
+}
+
 .header h1 {
     height: 5rem;
     font-size: 3rem;

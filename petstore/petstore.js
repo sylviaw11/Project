@@ -156,21 +156,40 @@ pets.forEach(pet => {
     inject(pet)
 })
 
+document.addEventListener("click", function (e) {
+    if (e.target.classList.contains("card-btn")) {
+        showCart();
+    }
+});
 
+// Show cart popup
+function showCart() {
+    const pop = document.querySelector(".pop");
+    if (pop) {
+        pop.style.display = "block";
+    } else {
+        console.warn("Popup element not found.");
+    }
+}
 //reminder to add class to button
 
-const buttons = document.querySelector(".card-btn");
-buttons.forEach((button) =>
-    button.addEventListener("click", function (event) {
-        console.log(event.target.closest(".card").getAttribute("pet-Price"))
-        //go find item in array
-        //items[data-item]
-        showCart
-    }),
-);
+// const buttons = document.querySelectorAll(".card-btn");
+// function showCart() {
+//     const pop = document.querySelector(".pop")
+//     if (pop) {
+//         pop.style.display = "block"
+//     }
+// }
+// buttons.forEach(button => {
+//     button.addEventListener("click", function (event) {
+//         console.log(event.target.closest(".card").getAttribute(".card-btn"))
+//         //go find item in array
+//         //items[data-item]
+//         showCart
+//     })
+// })
 
 
-function showCart() {
-    document.querySelector(".pop").style.display = "flex";
-}
+
+
 
