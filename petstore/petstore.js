@@ -150,46 +150,34 @@ function inject(pet) {
     )
 }
 ;
-
-
 pets.forEach(pet => {
     inject(pet)
 })
+// reminder to add class to button
 
-document.addEventListener("click", function (e) {
-    if (e.target.classList.contains("card-btn")) {
-        showCart();
-    }
-});
+const buttons = document.querySelectorAll(".card-btn");
+// function showCart()
 
-// Show cart popup
-function showCart() {
-    const pop = document.querySelector(".pop");
-    if (pop) {
-        pop.style.display = "block";
-    } else {
-        console.warn("Popup element not found.");
-    }
-}
-//reminder to add class to button
 
-// const buttons = document.querySelectorAll(".card-btn");
-// function showCart() {
-//     const pop = document.querySelector(".pop")
-//     if (pop) {
-//         pop.style.display = "block"
-//     }
-// }
-// buttons.forEach(button => {
-//     button.addEventListener("click", function (event) {
-//         console.log(event.target.closest(".card").getAttribute(".card-btn"))
-//         //go find item in array
-//         //items[data-item]
-//         showCart
-//     })
+buttons.forEach(button => {
+    button.addEventListener("click", function (event) {
+        console.log(event.target.closest(".card").getAttribute(".card-btn"))
+        //go find item in array
+        //items[data-item]
+    })
+})
+
+// const btn = document.getElementById("btn")
+// btn.addEventListener("click", function () {
+//     x++
+//     header.textContent = `Clicked ${x}`
 // })
 
+document.getElementById("addBtn").Price
+Object.addItemToCart = function showCartPopup(item) {
+    document.getElementById("cartPopup").style.display = "block";
+}
 
-
-
-
+// function hideCartPopup() {
+//     document.getElementById("cartPopup").style.display = "none";
+// }
