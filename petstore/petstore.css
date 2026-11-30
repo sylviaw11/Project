@@ -14,8 +14,8 @@ body {
 
 .pop {
     display: none;
-    width: 500px;
-    height: 600px;
+    width: 12rem;
+    height: 12rem;
     position: absolute;
     top: 50%;
     bottom: 50%;

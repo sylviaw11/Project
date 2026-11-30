@@ -135,7 +135,7 @@ function inject(pet) {
     const container = document.querySelector(".container")
     container.insertAdjacentHTML(
         "beforeend",
-        `<div class="card">
+        `<div class="card" data-attribute=${pet.Breed}>
         <div class="card-content">
             <h2 class="card-title">𝜗${pet.Breed}ৎ</h2>
             <img 
@@ -154,18 +154,42 @@ pets.forEach(pet => {
     inject(pet)
 })
 // reminder to add class to button
-
+// Select all buttons with a specific class
 const buttons = document.querySelectorAll(".card-btn");
-// function showCart()
+
+
 
 
 buttons.forEach(button => {
-    button.addEventListener("click", function (event) {
-        console.log(event.target.closest(".card").getAttribute(".card-btn"))
-        //go find item in array
-        //items[data-item]
-    })
-})
+    button.addEventListener("click", event => {
+        const card = event.target.closest(".card");
+        const itemId = card.getAttribute("data-attribute");
+        showCartPopup(itemId);
+    });
+});
+
+function showCartPopup(itemId) {
+    const popup = document.getElementById("pop");
+    popup.style.display = "block";
+    console.log(`${itemId} added to cart.`);
+}
+// function togglePopup() {
+//     document.getElementById("pop").classList.toggle("show")
+// }
+// const buttons = document.querySelectorAll(".card-btn");
+// // function showCart()
+
+
+// buttons.forEach(button => {
+//     button.addEventListener("click", function (event) {
+//         const card = event.target.closest(".card");
+//         //go find item in array
+//         //items[data-item]
+//         const itemId = card.getAttribute("data-attribute");
+//         addItemToCart = function showCartPopup(item) {
+//     document.getElementById("cartPopup").style.display = "block";
+//         }}
+// )})
 
 // const btn = document.getElementById("btn")
 // btn.addEventListener("click", function () {
@@ -173,11 +197,20 @@ buttons.forEach(button => {
 //     header.textContent = `Clicked ${x}`
 // })
 
-document.getElementById("addBtn").Price
-Object.addItemToCart = function showCartPopup(item) {
-    document.getElementById("cartPopup").style.display = "block";
-}
-
 // function hideCartPopup() {
 //     document.getElementById("cartPopup").style.display = "none";
 // }
+
+
+function filterbyCat(category) {
+    document.querySelectorAll(".card").forEach((card) => {
+        let cartCat = card.getAttribute("data-attribute")
+        if (category = cartCat || category === "all") {
+            card.style.display = ""
+        } else {
+            card.style.display = "none"
+        }
+    })
+}
+
+filterbyCat("cats")
