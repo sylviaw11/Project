@@ -168,9 +168,18 @@ buttons.forEach(button => {
     });
 });
 
-document.getElementById(`pop`).addEvenstListener('click')
-const popup = document.getElementById('popup')
-popup.style.display = 'block'
+function showCartPopup(itemId) {
+    const popup = document.getElementById("pop");
+    console.log(`${itemId} added to cart.`);
+    popup.style.display = "block"
+}
+function hideCartPopup() {
+    const popup = document.getElementById("pop");
+    popup.style.display = "none";
+}
+
+var obj = {};
+
 
 // function togglePopup() {
 //     document.getElementById("pop").classList.toggle("show")
