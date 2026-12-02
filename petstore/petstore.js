@@ -168,26 +168,10 @@ buttons.forEach(button => {
     });
 });
 
-function showCartPopup(itemId) {
-    const popup = document.getElementById(".card-btn");
-    popup.display = "block";
-    console.log(`${itemId} added to cart.`);
-}
-function hideCartPopup() {
-    const popup = document.getElementById("pop");
-    popup.display = "none";
-}
+document.getElementById(`pop`).addEvenstListener('click')
+const popup = document.getElementById('popup')
+popup.style.display = 'block'
 
-var obj = {};
-
-
-obj.addItemToCart = function (name, price, count) {
-    for (var item in cart) {
-        if (cart[item].name === name) {
-            cart[item].count++;
-        }
-    }
-}
 // function togglePopup() {
 //     document.getElementById("pop").classList.toggle("show")
 // }
