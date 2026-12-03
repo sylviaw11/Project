@@ -13,18 +13,11 @@ body {
 }
 
 .pop {
-    display: none;
+    display: block;
     width: 12rem;
     height: 12rem;
-    position: absolute;
-    top: 50%;
-    bottom: 50%;
-    transform: translate(-50%, -50%);
+    position: fixed;
     background-color: #f1f9fc
-}
-
-.pop button {
-    display: none;
 }
 
 /* .intro {
@@ -66,8 +59,36 @@ body {
     color: #d5e9e4;
 }
 
+.header button {
+    height: 4rem;
+    padding: 0 1.6rem;
+    background-color: #ffffff;
+    color: #9cc7bf;
+    border: 2px solid #9cc7bf;
+    border-radius: 0.4rem;
+    font-size: 1.4rem;
+    font-weight: 600px;
+    cursor: pointer;
+    transition: all 0.1s;
+}
+
 .header h2 {
     font-size: 2.6rem
+}
+
+.pet-filters button {
+    height: 3rem;
+    padding: 0 1.6rem;
+    background-color: #ffffff;
+    color: #9cc7bf;
+    border: 2px solid #9cc7bf;
+    border-radius: 0.4rem;
+    font-size: 1.4rem;
+    font-weight: 600px;
+    cursor: pointer;
+    transition: all 0.1s;
+    justify-content: center;
+    align-items: center;
 }
 
 .container {
@@ -104,8 +125,8 @@ body {
     height: 4rem;
     padding: 0 1.6rem;
     background-color: #ffffff;
-    color: #555d5b;
-    border: 1px solid #555d5b;
+    color: #ddc3c9;
+    border: 1px solid #ddc3c9;
     border-radius: 0.4rem;
     font-size: 1.4rem;
     font-weight: 600px;

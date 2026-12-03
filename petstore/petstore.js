@@ -135,7 +135,7 @@ function inject(pet) {
     const container = document.querySelector(".container")
     container.insertAdjacentHTML(
         "beforeend",
-        `<div class="card" data-attribute=${pet.Breed}>
+        `<div class="card" data-attribute="${pet.Breed}" data-catagory="${pet.Category}">
         <div class="card-content">
             <h2 class="card-title">𝜗${pet.Breed}ৎ</h2>
             <img 
@@ -209,16 +209,19 @@ var obj = {};
 //     document.getElementById("cartPopup").style.display = "none";
 // }
 
-
 function filterbyCat(category) {
     document.querySelectorAll(".card").forEach((card) => {
-        let cartCat = card.getAttribute("data-attribute")
-        if (category = cartCat || category === "all") {
-            card.style.display = ""
+        let cardCat = card.getAttribute("data-category")
+        if (category === "all" || category === cardCat) {
+            card.style.display = "";
         } else {
-            card.style.display = "none"
+            card.style.display = "none";
         }
     })
 }
 
-filterbyCat("cats")
+document.getElementById("filterC").addEventListener("click", () => filterbyCat("Kittens"))
+document.getElementById("filterD").addEventListener("click", () => filterbyCat("Puppies"))
+document.getElementById("filterR").addEventListener("click", () => filterbyCat("Rodents"))
+document.getElementById("filterB").addEventListener("click", () => filterbyCat("Birds"))
+document.getElementById("filterA").addEventListener("click", () => filterbyCat("all"))

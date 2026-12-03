@@ -22,13 +22,24 @@
             <button id="cartbtn">CART</button>
         </div>
     </section>
+    <section class="pet-filters">
+        <div class="pet-buttons">
+            <button id="filterD">DOGS</button>
+            <button id="filterC">CATS</button>
+            <button id="filterR">RODENTS</button>
+            <button id="filterB">BIRDS</button>
+            <button id="filterA">ALL</button>
+        </div>
+        <div id="pop" style="display:none;">
+            <p id="popmessage">${itemId} added to cart!</p>
+            <button id="popclosebtn">Close</button>
+        </div>
+
+    </section>
     <div class="container">
         <!-- this where js go -->
     </div>
-    <div id="pop" style="display:none;">
-        <p id="popmessage">${itemId} added to cart!</p>
-        <button id="popclosebtn">Close</button>
-    </div>
+
     <script src="petstore.js"></script>
 </body>
 
