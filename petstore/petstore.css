@@ -14,10 +14,17 @@ body {
 
 .pop {
     display: block;
-    width: 12rem;
-    height: 12rem;
+    width: 15rem;
+    height: 15rem;
+    transform: translate(-50%, -50%);
     position: fixed;
-    background-color: #f1f9fc
+    background-color: #fbfdfd;
+    top: 50%;
+    left: 50%;
+}
+
+.pop button {
+    bottom: 0%
 }
 
 /* .intro {
