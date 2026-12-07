@@ -119,43 +119,15 @@ const pets = [
 
 
 
-// function findPet (breeds, targetBreeds){
-//    return breeds.filter((breeds) => breeds.Category === targetBreeds);
-// }
-
-// console.log (findPet (pets, "Kitties"))
-
-// const cart = []
-
-// function calculateCost (cart) {
-//     cart.push (object) 
-// }
-
-let category = "all"
-function filterbyCat(category) {
-    document.querySelectorAll(".card").forEach((card) => {
-        const cardCat = card.getAttribute("data-category");
-        if (category === cardCat || category === "all") {
-            card.style.display = "flex";
-        } else {
-            card.style.display = "none";
-        }
-    })
-}
-
-document.getElementById("filterC").addEventListener("click", () => filterbyCat("Kittens"))
-document.getElementById("filterD").addEventListener("click", () => filterbyCat("Puppies"))
-document.getElementById("filterR").addEventListener("click", () => filterbyCat("Rodents"))
-document.getElementById("filterB").addEventListener("click", () => filterbyCat("Birds"))
-document.getElementById("filterA").addEventListener("click", () => filterbyCat("all"))
-
-
 
 function inject(pet) {
     const container = document.querySelector(".container")
     container.insertAdjacentHTML(
         "beforeend",
-        `<div class="card" data-attribute="${pet.breed}" data-catagory="${pet.Category}" data-price= "${pet.price}">
+        `<div class="card" 
+        data-breed="${pet.breed}" 
+        data-category="${pet.category}" 
+        data-price= "${pet.price}">
         <div class="card-content">
             <h2 class="card-title">𝜗${pet.breed}ৎ</h2>
             <img 
@@ -169,62 +141,85 @@ function inject(pet) {
       <div>`
     )
 }
-;
-pets.forEach(pet => {
+
+pets.forEach((pet => {
     inject(pet)
-})
+}))
+
+const cart = []
+
+document.querySelectorAll(".card-btn").forEach(button => {
+    button.addEventListener("click", event => {
+        const card = event.target.closest(".card")
+   
+    cart.push({
+        itemId: card.getAttribute("data-breed"),
+        price: card.getAttribute("data-price")
+    }) })
+
+    showCartPopup
+}
+)
+
+function filterByCategory(category) {
+    document.querySelectorAll(".card").forEach((card) => {
+        const cardCategory = card.getAttribute("data-category")
+        if (category === cardCategory || category === "all") {
+            card.style.display = "flex"
+        } else {
+            card.style.display = "none"
+        }
+    })
+}
+
+document.getElementById("filterC")
+    .addEventListener("click", () => filterByCategory("Kitties"))
+
+document.getElementById("filterD")
+    .addEventListener("click", () => filterByCategory("Puppies"))
+
+document.getElementById("filterR")
+    .addEventListener("click", () => filterByCategory("Rodents"))
+
+document.getElementById("filterB")
+    .addEventListener("click", () => filterByCategory("Birds"))
+
+document.getElementById("filterA")
+    .addEventListener("click", () => filterByCategory("all"))
+
+
+
+
+
+
 // reminder to add class to button
 // Select all buttons with a specific class
-const buttons = document.querySelectorAll(".card-btn");
+const buttons = document.querySelectorAll(".card-btn, .cartbtn")
 
+function showCartPopup(itemId, price) {
+    document.getElementById("cartItems").textContent =
+        `${itemId} added to cart`
+    document.getElementById("cartTotal").textContent =
+        `Price: $${price}`
 
+    document.getElementById("pop").style.display = "block"
+}
+
+function hideCartPopup() {
+    document.getElementById("pop").style.display = "none"
+}
+
+document.getElementById("popclosebtn")
+    .addEventListener("click", hideCartPopup)
 
 
 buttons.forEach(button => {
     button.addEventListener("click", event => {
-        const card = event.target.closest(".card");
-        const itemId = card.getAttribute("data-attribute");
-        showCartPopup(itemId);
-    });
-});
-;
-function showCartPopup(itemId) {
-    const popup = document.getElementById("pop")
-    console.log(`${itemId} added to cart.`);
-    popup.style.display = "block"
-}
-function hideCartPopup() {
-    document.getElementById("popclosebtn").style.display = "none";
-}
-document.getElementById("pop").addEventListener("click", hideCartPopup);
+        const card = event.target.closest(".card")
+        const itemId = card.getAttribute("data-breed")
+        const price = Number(card.getAttribute("data-price"))
 
-var obj = {};
+        showCartPopup(itemId, price)
+    })
+})
 
-
-// function togglePopup() {
-//     document.getElementById("pop").classList.toggle("show")
-// }
-// const buttons = document.querySelectorAll(".card-btn");
-// // function showCart()
-
-
-// buttons.forEach(button => {
-//     button.addEventListener("click", function (event) {
-//         const card = event.target.closest(".card");
-//         //go find item in array
-//         //items[data-item]
-//         const itemId = card.getAttribute("data-attribute");
-//         addItemToCart = function showCartPopup(item) {
-//     document.getElementById("cartPopup").style.display = "block";
-//         }}
-// )})
-
-// const btn = document.getElementById("btn")
-// btn.addEventListener("click", function () {
-//     x++
-//     header.textContent = `Clicked ${x}`
-// })
-
-// function hideCartPopup() {
-//     document.getElementById("cartPopup").style.display = "none";
-// }

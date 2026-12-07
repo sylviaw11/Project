@@ -13,7 +13,7 @@ body {
 }
 
 .pop {
-    display: block;
+    display: none;
     width: 15rem;
     height: 15rem;
     transform: translate(-50%, -50%);

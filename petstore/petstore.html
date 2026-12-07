@@ -6,6 +6,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap"
         rel="stylesheet">
+    <link rel="icon" href="data:,">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
@@ -19,7 +20,7 @@
             <h1>Pet Store ⚞^. .^⚟</h1>
             <p>Cutest pets ever! From cats to dogs to others, scroll now!</p>
             <h2>⏔⏔⏔ ꒰ ᧔ෆ᧓ ꒱ ⏔⏔⏔</h2>
-            <button id="cartbtn">CART</button>
+            <button class="cartbtn">CART</button>
         </div>
     </section>
     <section class="pet-filters">
@@ -30,9 +31,11 @@
             <button id="filterB">Birds</button>
             <button id="filterA">All</button>
         </div>
-        <div class="pop">
-            <p id="popmessage">${itemId} added to cart!</p>
-            <button id="popclosebtn">Close</button>
+        <div class="pop" id="pop">
+            <h2>Your Cart</h2>
+            <ul id="cartItems"></ul>
+            <p id="cartTotal"></p>
+            <button id="popclosebtn" type="button">Close</button>
         </div>
 
     </section>
