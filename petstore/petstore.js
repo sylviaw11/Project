@@ -148,18 +148,57 @@ pets.forEach((pet => {
 
 const cart = []
 
-document.querySelectorAll(".card-btn").forEach(button => {
+// reminder to add class to button
+// Select all buttons with a specific class
+const buttons = document.querySelectorAll(".card-btn, .cartbtn")
+
+function showCartPopup(itemId, price) {
+    const cartItems = document.getElementById("cartItems")
+    const cartTotal = document.getElementById("cartTotal")
+
+    cart.push({ itemId, price})
+
+let itemsText = ""
+let total = 0
+
+for (let i = 0; i < cart.length; i++) {
+    let item = cart[i]
+    itemsText += item.itemId + " - $" + item.price + "\n"
+    total += item.price
+
+}
+    cartItems.textContent = itemsText
+    cartTotal.textContent = "Total: $" + total
+
+    console.log("Cart items:\n" + itemsText)
+    console.log("Total: $" + total)
+    document.getElementById("pop").style.display = "block"
+}
+function removeCartItem() {
+    cart.length = 0
+    document.getElementById("cartItems").textContent = ""
+    document.getElementById("cartTotal").textContent = "Total: $0"
+}
+
+document.getElementById("removeitems")
+    .addEventListener("click", removeCartItem)
+
+function hideCartPopup() {
+    document.getElementById("pop").style.display = "none"
+}
+document.getElementById("popclosebtn")
+    .addEventListener("click", hideCartPopup)
+
+
+buttons.forEach(button => {
     button.addEventListener("click", event => {
         const card = event.target.closest(".card")
-   
-    cart.push({
-        itemId: card.getAttribute("data-breed"),
-        price: card.getAttribute("data-price")
-    }) })
+        const itemId = card.getAttribute("data-breed")
+        const price = Number(card.getAttribute("data-price"))
 
-    showCartPopup
-}
-)
+        showCartPopup(itemId, price)
+    })
+})
 
 function filterByCategory(category) {
     document.querySelectorAll(".card").forEach((card) => {
@@ -187,39 +226,4 @@ document.getElementById("filterB")
 document.getElementById("filterA")
     .addEventListener("click", () => filterByCategory("all"))
 
-
-
-
-
-
-// reminder to add class to button
-// Select all buttons with a specific class
-const buttons = document.querySelectorAll(".card-btn, .cartbtn")
-
-function showCartPopup(itemId, price) {
-    document.getElementById("cartItems").textContent =
-        `${itemId} added to cart`
-    document.getElementById("cartTotal").textContent =
-        `Price: $${price}`
-
-    document.getElementById("pop").style.display = "block"
-}
-
-function hideCartPopup() {
-    document.getElementById("pop").style.display = "none"
-}
-
-document.getElementById("popclosebtn")
-    .addEventListener("click", hideCartPopup)
-
-
-buttons.forEach(button => {
-    button.addEventListener("click", event => {
-        const card = event.target.closest(".card")
-        const itemId = card.getAttribute("data-breed")
-        const price = Number(card.getAttribute("data-price"))
-
-        showCartPopup(itemId, price)
-    })
-})
 
